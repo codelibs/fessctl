@@ -25,6 +25,7 @@ from fessctl.commands.joblog import joblog_app
 from fessctl.commands.keymatch import keymatch_app
 from fessctl.commands.labeltype import labeltype_app
 from fessctl.commands.log import log_app
+from fessctl.commands.maintenance import maintenance_app
 from fessctl.commands.pathmap import pathmap_app
 from fessctl.commands.plugin import plugin_app
 from fessctl.commands.role import role_app
@@ -64,6 +65,7 @@ app.add_typer(joblog_app, name="joblog")
 app.add_typer(keymatch_app, name="keymatch")
 app.add_typer(labeltype_app, name="labeltype")
 app.add_typer(log_app, name="log")
+app.add_typer(maintenance_app, name="maintenance")
 app.add_typer(pathmap_app, name="pathmap")
 app.add_typer(plugin_app, name="plugin")
 app.add_typer(role_app, name="role")

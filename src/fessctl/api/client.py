@@ -35,6 +35,10 @@ DICT_UPLOAD_FIELDS = {
 # Seconds to allow for uploading or downloading a dictionary file.
 FILE_TRANSFER_TIMEOUT = 60.0
 
+# Seconds to allow for starting a reindex or a reload; Fess creates the new index or flushes the
+# dictionaries before it answers, and waits up to a minute for the search engine.
+MAINTENANCE_TIMEOUT = 120.0
+
 
 class FessAPIClientError(Exception):
     """
@@ -87,46 +91,48 @@ class FessAPIClient:
         params: dict | None = None,
         is_admin: bool = True,
         files: dict | None = None,
+        min_timeout: float = 0,
     ) -> dict:
+        timeout = max(self.timeout, min_timeout)
         headers = self.admin_api_headers if is_admin else self.search_api_headers
         try:
             if action == Action.CREATE:
                 if self._major_version <= 14:
                     response = httpx.put(
-                        url, headers=headers, json=json_data, params=params, timeout=self.timeout
+                        url, headers=headers, json=json_data, params=params, timeout=timeout
                     )
                 else:
                     response = httpx.post(
-                        url, headers=headers, json=json_data, params=params, timeout=self.timeout
+                        url, headers=headers, json=json_data, params=params, timeout=timeout
                     )
             elif action == Action.EDIT:
                 if self._major_version <= 14:
                     response = httpx.post(
-                        url, headers=headers, json=json_data, params=params, timeout=self.timeout
+                        url, headers=headers, json=json_data, params=params, timeout=timeout
                     )
                 else:
                     response = httpx.put(
-                        url, headers=headers, json=json_data, params=params, timeout=self.timeout
+                        url, headers=headers, json=json_data, params=params, timeout=timeout
                     )
             elif action == Action.DELETE:
                 if json_data is None:
                     response = httpx.delete(
-                        url, headers=headers, params=params, timeout=self.timeout
+                        url, headers=headers, params=params, timeout=timeout
                     )
                 else:
                     # httpx.delete cannot carry a body; some endpoints (plugin, delete-by-query) bind it.
                     response = httpx.request(
-                        "DELETE", url, headers=headers, params=params, json=json_data, timeout=self.timeout
+                        "DELETE", url, headers=headers, params=params, json=json_data, timeout=timeout
                     )
             elif action == Action.LIST:
                 # Fess admin list endpoints bind size, page and filters from the
                 # JSON request body and ignore the query string, so send both.
                 response = httpx.request(
-                    "GET", url, headers=headers, params=params, json=params, timeout=self.timeout
+                    "GET", url, headers=headers, params=params, json=params, timeout=timeout
                 )
             elif action == Action.GET:
                 response = httpx.get(
-                    url, headers=headers, params=params, timeout=self.timeout
+                    url, headers=headers, params=params, timeout=timeout
                 )
             elif action == Action.UPLOAD:
                 # httpx sets the multipart Content-Type (with its boundary) itself.
@@ -134,16 +140,16 @@ class FessAPIClient:
                     k: v for k, v in headers.items() if k != "Content-Type"}
                 response = httpx.post(
                     url, headers=upload_headers, files=files, params=params,
-                    timeout=max(self.timeout, FILE_TRANSFER_TIMEOUT)
+                    timeout=max(timeout, FILE_TRANSFER_TIMEOUT)
                 )
             elif action == Action.START or action == Action.STOP:
                 if self._major_version <= 14:
                     response = httpx.post(
-                        url, headers=headers, json=json_data, params=params, timeout=self.timeout
+                        url, headers=headers, json=json_data, params=params, timeout=timeout
                     )
                 else:
                     response = httpx.put(
-                        url, headers=headers, json=json_data, params=params, timeout=self.timeout
+                        url, headers=headers, json=json_data, params=params, timeout=timeout
                     )
             else:
                 raise ValueError("Invalid action specified")
@@ -1130,6 +1136,50 @@ class FessAPIClient:
         # An id such as "fess_config.bulk" ends in an extension, and Fess answers such a path
         # with a bare "404 Not Found." instead of running the action; the trailing slash avoids it.
         url = f"{self.base_url}/api/admin/backup/file/{backup_id}/"
+        return self._download(url, dest)
+
+    # Maintenance APIs (Fess 15.10 or later)
+
+    def get_maintenance_status(self) -> dict:
+        """
+        Retrieves which maintenance operations are running.
+        """
+        url = f"{self.base_url}/api/admin/maintenance"
+        return self.send_request(Action.GET, url)
+
+    def reindex_documents(self, body: dict) -> dict:
+        """
+        Starts to copy the documents into a new index.
+        """
+        url = f"{self.base_url}/api/admin/maintenance/reindex"
+        return self.send_request(Action.EDIT, url, json_data=body, min_timeout=MAINTENANCE_TIMEOUT)
+
+    def reload_document_index(self) -> dict:
+        """
+        Starts to close and reopen the document index.
+        """
+        url = f"{self.base_url}/api/admin/maintenance/reload"
+        return self.send_request(Action.EDIT, url, min_timeout=MAINTENANCE_TIMEOUT)
+
+    def delete_crawler_index(self) -> dict:
+        """
+        Starts to delete the crawler indices.
+        """
+        url = f"{self.base_url}/api/admin/maintenance/crawler"
+        return self.send_request(Action.DELETE, url)
+
+    def rebuild_config_indices(self, body: dict) -> dict:
+        """
+        Starts to rebuild the selected configuration indices.
+        """
+        url = f"{self.base_url}/api/admin/maintenance/rebuild"
+        return self.send_request(Action.EDIT, url, json_data=body)
+
+    def download_diagnostic(self, dest: Path) -> dict:
+        """
+        Downloads the diagnostic zip file to ``dest``.
+        """
+        url = f"{self.base_url}/api/admin/maintenance/diagnostic"
         return self._download(url, dest)
 
     # Suggest APIs
