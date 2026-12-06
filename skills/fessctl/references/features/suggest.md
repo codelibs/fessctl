@@ -3,7 +3,7 @@
 ## What it is
 The suggest index holds the words behind the search box auto-complete. Fess fills it from two sources: the content of crawled documents (document words) and the queries users searched for (query words). The Admin UI Suggest page shows the counts and offers the deletes; the admin API offers the same.
 
-Available in every version fessctl supports (14.19.2, 15.6.1, 15.7.0, 15.8.0, 15.9.0).
+Available in every version fessctl supports (14.19.2, 15.6.1, 15.7.0, 15.8.0, 15.9.0, 15.10.0).
 
 ## When to use
 - Check whether suggestions exist (`info`): the counts are 0 until the **Suggest Indexer** scheduler job has run.

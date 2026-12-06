@@ -5,7 +5,7 @@ Fess keeps its analyzer dictionaries as text files in the search engine's dictio
 
 `fessctl dict list` shows the files (`type`, `id`, `path`, `timestamp`). Every other command is `fessctl dict <type> <sub> <dict_id> ...`, where `<dict_id>` is the `id` from `dict list` (a URL-safe base64 of the path, e.g. `c3lub255bS50eHQ=` for `synonym.txt`). Which files exist depends on the search engine image; most languages have `stopwords`/`protwords`/`stemmeroverride` files, `ja` has `kuromoji` and `mapping`, and there is one `synonym.txt`.
 
-Available in all supported versions (14.19.2, 15.6.1, 15.7.0, 15.8.0, 15.9.0) with the same fields, except for `upload` (see Gotchas).
+Available in all supported versions (14.19.2, 15.6.1, 15.7.0, 15.8.0, 15.9.0, 15.10.0) with the same fields, except for `upload` (see Gotchas).
 
 ## Subcommand surface
 | Subcommand | Purpose | Required arguments |

@@ -3,7 +3,7 @@
 ## What it is
 Runtime statistics of the Fess server: JVM memory, garbage collection and threads, OS memory and load, process file descriptors and CPU, the search engine cluster health, and the filesystem roots.
 
-Read only. Available in every version fessctl supports (14.19.2, 15.6.1, 15.7.0, 15.8.0, 15.9.0).
+Read only. Available in every version fessctl supports (14.19.2, 15.6.1, 15.7.0, 15.8.0, 15.9.0, 15.10.0).
 
 ## When to use
 - Check heap usage, thread counts or the load average of the Fess process.

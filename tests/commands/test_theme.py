@@ -20,7 +20,7 @@ def theme_api(fess_service):
     """
     Skips when the Fess under test has no /api/admin/theme (added in Fess 15.9.0).
     """
-    major, minor, *_ = (int(p) for p in os.getenv("FESS_VERSION", "15.9.0").split(".")[:2])
+    major, minor, *_ = (int(p) for p in os.getenv("FESS_VERSION", "15.10.0").split(".")[:2])
     if (major, minor) < (15, 9):
         pytest.skip("Fess under test does not provide /api/admin/theme")
 
