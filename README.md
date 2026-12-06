@@ -59,7 +59,7 @@ docker run --rm \
   -e FESS_ENDPOINT=https://your-fess-server \
   -e FESS_ACCESS_TOKEN=your_access_token_here \
   -e FESS_VERSION=15.10.0 \
-  ghcr.io/codelibs/fessctl:0.4.0 --help
+  ghcr.io/codelibs/fessctl:0.5.0 --help
 ```
 
 Run actual commands:
@@ -69,13 +69,13 @@ docker run --rm \
   -e FESS_ENDPOINT=https://your-fess-server \
   -e FESS_ACCESS_TOKEN=your_access_token_here \
   -e FESS_VERSION=15.10.0 \
-  ghcr.io/codelibs/fessctl:0.4.0 ping
+  ghcr.io/codelibs/fessctl:0.5.0 ping
 
 docker run --rm \
   -e FESS_ENDPOINT=https://your-fess-server \
   -e FESS_ACCESS_TOKEN=your_access_token_here \
   -e FESS_VERSION=15.10.0 \
-  ghcr.io/codelibs/fessctl:0.4.0 user list
+  ghcr.io/codelibs/fessctl:0.5.0 user list
 ```
 
 ### Method 3: Building Your Own Docker Image
