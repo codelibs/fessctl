@@ -39,7 +39,7 @@ uv tool install fessctl
 ```bash
 export FESS_ACCESS_TOKEN=your_access_token_here
 export FESS_ENDPOINT=https://your-fess-server
-export FESS_VERSION=15.9.0
+export FESS_VERSION=15.10.0
 
 fessctl --help
 fessctl ping
@@ -58,7 +58,7 @@ If you prefer a container-based workflow, use the pre-built Docker image:
 docker run --rm \
   -e FESS_ENDPOINT=https://your-fess-server \
   -e FESS_ACCESS_TOKEN=your_access_token_here \
-  -e FESS_VERSION=15.9.0 \
+  -e FESS_VERSION=15.10.0 \
   ghcr.io/codelibs/fessctl:0.4.0 --help
 ```
 
@@ -68,13 +68,13 @@ Run actual commands:
 docker run --rm \
   -e FESS_ENDPOINT=https://your-fess-server \
   -e FESS_ACCESS_TOKEN=your_access_token_here \
-  -e FESS_VERSION=15.9.0 \
+  -e FESS_VERSION=15.10.0 \
   ghcr.io/codelibs/fessctl:0.4.0 ping
 
 docker run --rm \
   -e FESS_ENDPOINT=https://your-fess-server \
   -e FESS_ACCESS_TOKEN=your_access_token_here \
-  -e FESS_VERSION=15.9.0 \
+  -e FESS_VERSION=15.10.0 \
   ghcr.io/codelibs/fessctl:0.4.0 user list
 ```
 
@@ -94,7 +94,7 @@ Then run with your custom image:
 docker run --rm \
   -e FESS_ENDPOINT=https://your-fess-server \
   -e FESS_ACCESS_TOKEN=your_access_token_here \
-  -e FESS_VERSION=15.9.0 \
+  -e FESS_VERSION=15.10.0 \
   fessctl:latest --help
 ```
 
@@ -119,7 +119,7 @@ uv pip install -e src
 ```bash
 export FESS_ACCESS_TOKEN=your_access_token_here
 export FESS_ENDPOINT=https://your-fess-server
-export FESS_VERSION=15.9.0
+export FESS_VERSION=15.10.0
 
 fessctl --help
 fessctl ping
@@ -133,7 +133,7 @@ All four methods require the following environment variables:
 
 - `FESS_ENDPOINT`: The URL of your Fess server's API endpoint (default: `http://localhost:8080`)
 - `FESS_ACCESS_TOKEN`: Bearer token for API authentication (required)
-- `FESS_VERSION`: Target Fess version for API compatibility (default: `15.9.0`). Set this to match your Fess server. Fess 14.x and 15.x are supported; the value controls version-specific behavior such as HTTP methods for CRUD operations and the health-check endpoint (`/api/v1/health` for versions before 15.7, `/api/v2/health` for 15.7 and later).
+- `FESS_VERSION`: Target Fess version for API compatibility (default: `15.10.0`). Set this to match your Fess server. Fess 14.x and 15.x are supported; the value controls version-specific behavior such as HTTP methods for CRUD operations and the health-check endpoint (`/api/v1/health` for versions before 15.7, `/api/v2/health` for 15.7 and later).
 
 ## License
 

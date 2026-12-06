@@ -3,7 +3,7 @@
 ## What it is
 Index many documents in one request, straight into the search index, without a crawl. This is the admin `documents/bulk` API. It only indexes; to change or delete documents afterwards use `fessctl searchlist`.
 
-Available in every Fess version fessctl supports (14.19.2, 15.6.1, 15.7.0, 15.8.0, 15.9.0); the request body is identical in all of them.
+Available in every Fess version fessctl supports (14.19.2, 15.6.1, 15.7.0, 15.8.0, 15.9.0, 15.10.0); the request body is identical in all of them.
 
 ## Subcommand surface
 | Subcommand | Purpose | Required arguments |
