@@ -28,8 +28,7 @@ jobs:
             runner: ubuntu-24.04
           - platform: linux/arm64
             runner: ubuntu-24.04-arm
-    # Each architecture is built on a native runner: building amd64 under QEMU
-    # on Apple Silicon segfaults in `uv pip install`.
+    # Each architecture is built on a native runner, without emulation.
     runs-on: ${{ matrix.runner }}
     permissions:
       contents: read

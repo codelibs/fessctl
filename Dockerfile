@@ -1,4 +1,5 @@
-FROM python:3.13-slim AS builder
+# The builder runs on the build host's own architecture: uv segfaults under QEMU.
+FROM --platform=$BUILDPLATFORM python:3.13-slim AS builder
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
@@ -13,7 +14,14 @@ ENV PATH="/root/.local/bin:$PATH"
 
 COPY pyproject.toml ./
 COPY src/ src/
-RUN uv pip install . --system --target /build/python
+# Fetch the wheels for the target architecture, not the one uv is running on.
+ARG TARGETARCH
+RUN case "$TARGETARCH" in \
+        amd64) arch=x86_64 ;; \
+        arm64) arch=aarch64 ;; \
+        *) echo "unsupported TARGETARCH: $TARGETARCH" >&2; exit 1 ;; \
+    esac && \
+    uv pip install . --system --target /build/python --python-platform "${arch}-manylinux_2_28"
 
 COPY README.md ./
 
